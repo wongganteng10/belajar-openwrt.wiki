@@ -172,12 +172,12 @@ opkg install /tmp/openclash.ipk
 
 ### **Aset**
 
-- **luci-app-openclash_0.46.033-beta_all.ipk**  
+- **[luci-app-openclash_0.46.033-beta_all.ipk](https://github.com/vernesong/OpenClash/releases/download/v0.46.033-beta/luci-app-openclash_0.46.033-beta_all.ipk)**  
   Ukuran: 5.88 MB (Dikeluarkan 23 Sep)
 
 - **Kode Sumber**  
-  - [ZIP](#)
-  - [TAR.GZ](#)
+  - [ZIP](https://github.com/vernesong/OpenClash/archive/refs/tags/v0.46.033-beta.zip)
+  - [TAR.GZ](https://github.com/vernesong/OpenClash/archive/refs/tags/v0.46.033-beta.tar.gz)
 
 ---
 
