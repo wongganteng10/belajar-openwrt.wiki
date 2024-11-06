@@ -83,3 +83,48 @@ Jika Anda ingin mengompilasi OpenClash dari sumber menggunakan SDK OpenWrt, ikut
 - **Masalah Ketergantungan**: Jika Anda menghadapi masalah terkait ketergantungan atau kesalahan lainnya, pastikan paket yang diperlukan sudah terinstal dengan benar, terutama paket-paket untuk **iptables** dan **luci**.
 
 Setelah mengikuti salah satu metode di atas, OpenClash seharusnya sudah terinstal di OpenWrt Anda dan siap digunakan.
+
+
+
+***
+
+***
+
+***
+Berikut adalah langkah-langkah perintah yang bisa Anda coba untuk mengatasi masalah yang Anda hadapi:
+
+### 1. **Perbarui Daftar Paket dan Repositori**
+   Pertama, perbarui daftar paket dengan perintah berikut:
+   ```bash
+   opkg update
+   ```
+
+### 2. **Instal Dependensi yang Diperlukan**
+   Instal dependensi yang dibutuhkan oleh **`luci-app-openclash`** satu per satu. Jalankan perintah berikut untuk menginstal dependensi yang hilang:
+   ```bash
+   opkg install dnsmasq-full coreutils coreutils-nohup bash curl ca-certificates ipset ip-full libcap libcap-bin ruby ruby-yaml kmod-tun unzip
+   ```
+
+### 3. **Coba Instalasi Ulang luci-app-openclash**
+   Setelah menginstal dependensi, coba instal **`luci-app-openclash`**:
+   ```bash
+   opkg install luci-app-openclash
+   ```
+
+### 4. **Periksa Arsitektur dan Sesuaikan**
+   Pastikan arsitektur perangkat Anda kompatibel dengan paket yang diinstal. Untuk memeriksa arsitektur sistem Anda, jalankan:
+   ```bash
+   uname -m
+   ```
+   Jika arsitektur tidak cocok dengan paket yang Anda coba instal, Anda perlu mencari paket yang kompatibel atau membangun dari sumber.
+
+### 5. **Bangun Paket dari Sumber (Opsional)**
+   Jika paket masih tidak dapat diinstal, Anda bisa mencoba membangun **`luci-app-openclash`** dari sumber dengan menggunakan sistem build OpenWRT. Berikut adalah langkah untuk membangun **`luci-app-openclash`**:
+   ```bash
+   cd /path/to/openwrt
+   make menuconfig
+   # Pilih luci-app-openclash dengan M atau Y
+   make package/luci-app-openclash/compile V=99
+   ```
+
+Dengan mengikuti langkah-langkah ini, Anda seharusnya dapat mengatasi masalah instalasi **`luci-app-openclash`** dan dependensinya.
